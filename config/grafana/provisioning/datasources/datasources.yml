@@ -1,0 +1,28 @@
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus
+    access: proxy
+    # Usando a variável que definimos no environment do docker-compose
+    url: ${PROMETHEUS_URL}
+    editable: true
+    isDefault: false
+
+  - name: Loki
+    type: loki
+    uid: loki
+    access: proxy
+    url: ${LOKI_URL}
+    editable: true
+    isDefault: false
+
+  - name: Tempo
+    type: tempo
+    uid: tempo
+    access: proxy
+    url: ${TEMPO_URL}
+    editable: true
+    isDefault: false
+    # ... resto das configs

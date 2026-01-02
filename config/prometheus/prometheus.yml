@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'otel-collector'
+    static_configs:
+      # O Prometheus (cliente) precisa bater na porta que configuramos no OTel (servidor)
+      # Se você mudar OTEL_METRICS_PORT no .env para 9999, PRECISA mudar aqui para 9999
+      - targets: ['otel-collector:8889']
